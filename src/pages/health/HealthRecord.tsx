@@ -8,6 +8,7 @@ import { axiosInstance } from "../../config/axios.config";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import type { HealthRecord } from "../../types/health.type";
+import type { HealthPaginate } from "../../schemas/health.schema";
 
 export default function HealthRecord() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -101,31 +102,7 @@ export default function HealthRecord() {
         <div>
           <div className="flex justify-end gap-4">
             <button> back</button>
-
-            {Array.from(
-              {
-                length:
-                  200 /
-                  (isNaN(record.pagination.limit)
-                    ? 10
-                    : record.pagination.limit || 10),
-              },
-              (_, index) => index + 1,
-            ).map((number) => (
-              <button
-                className="bg-blue-500 m-2 p-2"
-                onClick={() =>
-                  setSearchParams({
-                    page: String(number),
-                    limit: record.pagination.limit,
-                  })
-                }
-              >
-                {number}
-              </button>
-            ))}
-
-            {/* <button
+            <button
               onClick={() =>
                 setSearchParams({
                   page: "1",
@@ -143,15 +120,6 @@ export default function HealthRecord() {
             >
               2
             </button>
-            <button
-              onClick={() =>
-                setSearchParams({
-                  page: "3",
-                })
-              }
-            >
-              3
-            </button> */}
             <button> next</button>
           </div>
         </div>

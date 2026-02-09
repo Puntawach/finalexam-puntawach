@@ -13,7 +13,7 @@ export const loadHealth: LoaderFunction = async (arg) => {
 
   const res = await axiosInstance.get("/health-records", {
     params: {
-      page: isNaN(page) ? 1 : page,
+      page: isNaN(page) ? 1 : +page || 1,
       limit: 3,
     },
   });
